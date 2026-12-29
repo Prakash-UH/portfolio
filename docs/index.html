@@ -66,10 +66,11 @@ h2 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--accent2)
 
 /* hero */
 .hero{min-height:100svh;display:flex;align-items:center;padding:150px 0 90px;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:44px;align-items:center;width:100%}
-.hero h1{font-size:clamp(58px,10.5vw,142px);margin:24px 0 10px}
-.hero h1 .line{display:block;overflow:hidden}
-.hero h1 .line>span{display:block;white-space:nowrap;animation:rise 1.1s cubic-bezier(.16,1,.3,1) both}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:40px;align-items:center;width:100%}
+.hero-copy{position:relative;z-index:3;min-width:0}
+.hero h1{font-size:clamp(48px,10vw,84px);margin:24px 0 10px;max-width:100%}
+.hero h1 .line{display:block;overflow:hidden;max-width:100%}
+.hero h1 .line>span{display:block;white-space:nowrap;max-width:100%;animation:rise 1.1s cubic-bezier(.16,1,.3,1) both}
 .hero h1 .line:nth-child(2)>span{animation-delay:.14s;color:transparent;-webkit-text-stroke:2.5px #fff}
 .hero h1 .line:nth-child(3)>span{animation-delay:.28s;background:linear-gradient(92deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
 @keyframes rise{from{transform:translateY(110%)}to{transform:none}}
@@ -85,14 +86,14 @@ h2 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--accent2)
 .stat>span{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.14em;font-weight:750}
 
 /* 3D floating stage */
-.stage{position:relative;height:560px;perspective:1200px}
-.float-card{position:absolute;border-radius:26px;padding:22px;background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);box-shadow:0 34px 80px rgba(0,0,0,.55);will-change:transform;transition:box-shadow .3s}
+.stage{position:relative;z-index:1;min-width:0;height:560px;perspective:1200px}
+.float-card{position:absolute;min-width:0;overflow:hidden;border-radius:26px;padding:22px;background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);box-shadow:0 34px 80px rgba(0,0,0,.55);will-change:transform;transition:box-shadow .3s}
 .float-card:hover{box-shadow:0 44px 100px rgba(255,77,0,.28)}
-.fc-main{width:340px;left:50%;top:70px;margin-left:-170px;z-index:3;animation:floaty 6s ease-in-out infinite}
-.fc-a{width:210px;left:0;top:8px;z-index:2;animation:floaty 7s .6s ease-in-out infinite}
-.fc-b{width:225px;right:0;bottom:36px;z-index:4;animation:floaty 6.5s 1.1s ease-in-out infinite}
+.fc-main{--tx:-50%;width:min(340px,78%);left:50%;top:70px;translate:-50% 0;z-index:3;animation:floaty 6s ease-in-out infinite}
+.fc-a{width:min(210px,52%);left:0;top:8px;z-index:2;animation:floaty 7s .6s ease-in-out infinite}
+.fc-b{width:min(242px,58%);right:0;bottom:36px;z-index:4;padding:20px;animation:floaty 6.5s 1.1s ease-in-out infinite}
 .fc-c{width:180px;left:14px;bottom:0;z-index:2;animation:floaty 7.5s .3s ease-in-out infinite}
-@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -16px}}
+@keyframes floaty{0%,100%{translate:var(--tx,0) 0}50%{translate:var(--tx,0) -16px}}
 .avatar{width:74px;height:74px;border-radius:22px;display:grid;place-items:center;font-size:34px;font-weight:1000;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 16px 36px rgba(255,77,0,.45)}
 .fc-main h3{font-size:26px;letter-spacing:-.03em;margin:16px 0 4px}
 .fc-main p{color:var(--muted);font-size:14px}
@@ -100,7 +101,8 @@ h2 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--accent2)
 .chip{font-size:12px;font-weight:800;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
 .chip.hot{background:rgba(255,77,0,.18);border-color:rgba(255,77,0,.45);color:#ffb38a}
 .mini-label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent2);font-weight:900}
-.big-num{font-size:40px;font-weight:1000;letter-spacing:-.05em;line-height:1.05}
+.big-num{font-size:40px;font-weight:1000;letter-spacing:-.05em;line-height:1.05;overflow-wrap:break-word}
+.fc-b .big-num{font-size:clamp(27px,2.35vw,34px);letter-spacing:-.04em;line-height:1.04}
 .float-card p.small{color:var(--muted);font-size:13px}
 .ring{position:absolute;left:50%;top:50%;width:470px;height:470px;margin:-235px;border-radius:50%;border:1px dashed rgba(255,184,0,.35);animation:spin 42s linear infinite}
 .ring2{width:580px;height:580px;margin:-290px;border-color:rgba(255,77,0,.22);animation-duration:64s;animation-direction:reverse}
@@ -201,10 +203,16 @@ footer{border-top:1px solid var(--line);padding:42px 0;color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,90px);z-index:110;background:#17171f;border:1px solid rgba(255,184,0,.5);padding:14px 22px;border-radius:999px;font-weight:800;transition:.45s cubic-bezier(.16,1,.3,1);box-shadow:0 24px 60px rgba(0,0,0,.6)}
 .toast.show{transform:translate(-50%,0)}
 
+@media(min-width:921px) and (max-width:980px){
+  .hero h1{font-size:clamp(64px,8vw,80px)}
+}
 @media(min-width:981px) and (max-width:1440px){
-  .hero h1{font-size:clamp(64px,7.4vw,106px)}
+  .hero h1{font-size:clamp(60px,7.6vw,94px)}
   .hero-grid{gap:34px}
   .navlinks{gap:20px}
+}
+@media(min-width:1441px){
+  .hero h1{font-size:clamp(94px,5vw,96px)}
 }
 @media(max-width:980px){
   .hero-grid,.about-grid{grid-template-columns:1fr}
@@ -218,8 +226,9 @@ footer{border-top:1px solid var(--line);padding:42px 0;color:var(--muted)}
 @media(max-width:560px){
   section{padding:78px 0}.hero{padding-top:125px}
   .skill-grid{grid-template-columns:1fr}.feat{grid-template-columns:1fr}
-  .proj-body{padding:32px 24px}.fc-a{width:168px}.fc-b{width:185px}.fc-c{display:none}
-  .fc-main{width:290px;margin-left:-145px}.stage{height:480px}
+  .proj-body{padding:32px 24px}.fc-a{width:min(168px,52%)}.fc-b{width:min(198px,60%);padding:18px}.fc-c{display:none}
+  .fc-b .big-num{font-size:26px}
+  .fc-main{width:min(290px,82%)}.stage{height:480px}
   .stats{gap:24px}.btn{padding:12px 18px}
   .hero h1{font-size:clamp(42px,13vw,62px)}
   .proj-visual.photo{padding:20px 20px 4px}
@@ -251,7 +260,7 @@ footer{border-top:1px solid var(--line);padding:42px 0;color:var(--muted)}
 <!-- HERO -->
 <section class="hero">
   <div class="wrap hero-grid">
-    <div>
+    <div class="hero-copy">
       <span class="eyebrow"><i></i> Available for work · Coimbatore</span>
       <h1>
         <span class="line"><span>Guru</span></span>
