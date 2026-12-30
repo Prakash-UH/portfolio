@@ -182,6 +182,32 @@ h2 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--accent2)
 .btn-live{padding:17px 32px;font-size:17px;box-shadow:0 18px 44px rgba(255,77,0,.5)}
 .featured-tag{display:inline-flex;align-items:center;gap:7px;margin-left:10px;padding:5px 11px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:11px;font-weight:950;letter-spacing:.16em;vertical-align:middle}
 
+
+/* internships / certificates / toolkit */
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:48px;perspective:1100px}
+.exp-card,.cert-card,.tool-group{position:relative;overflow:hidden;border-radius:26px;padding:32px;background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02)),linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);transform-style:preserve-3d;will-change:transform;transition:border-color .3s}
+.exp-card:hover,.cert-card:hover,.tool-group:hover{border-color:rgba(255,184,0,.55)}
+.exp-card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3))}
+.exp-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.exp-badge{font-size:11px;font-weight:950;letter-spacing:.18em;text-transform:uppercase;color:#ffd27a;border:1px solid rgba(255,184,0,.45);background:rgba(255,184,0,.08);padding:7px 12px;border-radius:999px;white-space:nowrap}
+.exp-card h3{font-size:clamp(26px,3vw,36px);letter-spacing:-.035em;line-height:1.05;margin:16px 0 6px}
+.exp-org{color:var(--accent2);font-weight:850}
+.exp-meta{color:var(--muted);font-size:14px;margin:4px 0 14px}
+.exp-card p{color:var(--muted)}
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px;perspective:1100px}
+.cert-card{padding:28px 24px}
+.cert-card .ico{font-size:38px;display:block;margin-bottom:14px;transform:translateZ(30px)}
+.cert-card h3{font-size:21px;letter-spacing:-.02em;line-height:1.2;transform:translateZ(22px)}
+.cert-card p{color:var(--muted);font-size:14px;margin-top:6px;transform:translateZ(14px)}
+.tool-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px;perspective:1100px}
+.tool-group{padding:26px 22px}
+.tool-group h3{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent2);margin-bottom:16px}
+.tool-group .chiprow{max-width:100%;margin-top:0}
+.toolkit-head{margin-top:64px}
+.toolkit-head h3{font-size:clamp(30px,4.5vw,48px);letter-spacing:-.04em;text-transform:uppercase;line-height:1}
+@media(max-width:980px){.exp-grid{grid-template-columns:1fr}.cert-grid{grid-template-columns:repeat(2,1fr)}.tool-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.cert-grid,.tool-grid{grid-template-columns:1fr}.exp-card,.cert-card,.tool-group{padding:26px 22px}}
+
 /* timeline */
 .timeline{margin-top:50px;border-left:2px solid rgba(255,184,0,.35);padding-left:34px;display:grid;gap:38px}
 .t-item{position:relative}
@@ -217,6 +243,10 @@ footer{border-top:1px solid var(--line);padding:42px 0;color:var(--muted)}
 }
 @media(min-width:1441px){
   .hero h1{font-size:clamp(94px,5vw,96px)}
+}
+@media(min-width:981px) and (max-width:1180px){
+  .navlinks{gap:15px;font-size:13px}
+  .navlinks a[href="#certificates"]{display:none}
 }
 @media(min-width:981px) and (max-width:1100px){
   .fc-a{display:none}
@@ -281,8 +311,8 @@ h2{will-change:transform}
 /* magnetic + glare + shine */
 .btn{will-change:transform}
 .skill,.service,.about-card{position:relative;overflow:hidden}
-.skill::after,.service::after,.about-card::after,.project::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,200,110,.16),transparent 46%)}
-.skill:hover::after,.service:hover::after,.about-card:hover::after,.project:hover::after{opacity:1}
+.skill::after,.service::after,.about-card::after,.project::after,.exp-card::after,.cert-card::after,.tool-group::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,200,110,.16),transparent 46%)}
+.skill:hover::after,.service:hover::after,.about-card:hover::after,.project:hover::after,.exp-card:hover::after,.cert-card:hover::after,.tool-group:hover::after{opacity:1}
 .service,.about-card{transform-style:preserve-3d;will-change:transform}
 .photo-card::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-70%;width:46%;z-index:3;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.34),transparent);transform:skewX(-18deg);transition:left .85s cubic-bezier(.16,1,.3,1)}
 .project.featured:hover .photo-card::before{left:125%}
@@ -308,8 +338,8 @@ h2{will-change:transform}
   <nav class="nav" aria-label="Main navigation">
     <a class="logo" href="#top">GURU<span>.</span>DEV</a>
     <div class="navlinks" id="navLinks">
-      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
-      <a href="#journey">Journey</a><a href="#contact">Contact</a>
+      <a href="#about">About</a><a href="#skills">Toolkit</a><a href="#projects">Projects</a>
+      <a href="#internships">Internships</a><a href="#certificates">Certificates</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
     </div>
     <a class="btn btn-primary" href="#contact">Hire Me ↗</a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
@@ -395,7 +425,7 @@ h2{will-change:transform}
       <div class="fact"><span>Role</span><b>Full Stack Developer</b></div>
       <div class="fact"><span>Based in</span><b>Coimbatore, Tamil Nadu</b></div>
       <div class="fact"><span>Education</span><b>B.E. CSE · 2026</b></div>
-      <div class="fact"><span>Experience</span><b>Web Dev Intern · Ascox Technosoft</b></div>
+      <div class="fact"><span>Experience</span><b>Intern · Ascox + Infotact</b></div>
       <div class="fact"><span>Focus</span><b>Websites · E-commerce · Web apps</b></div>
       <div class="fact"><span>Email</span><b><a href="mailto:nvguru05@gmail.com">nvguru05@gmail.com</a></b></div>
     </div>
@@ -416,6 +446,17 @@ h2{will-change:transform}
     <article class="skill reveal d1" style="--w:74%"><span class="ico">🍃</span><h3>MongoDB</h3><p>Document data for modern web applications.</p><div class="bar"><i></i></div></article>
     <article class="skill reveal d2" style="--w:88%"><span class="ico">🅱️</span><h3>Bootstrap</h3><p>Fast, clean, mobile-first responsive design.</p><div class="bar"><i></i></div></article>
     <article class="skill reveal d3" style="--w:82%"><span class="ico">🚀</span><h3>Git &amp; GitHub</h3><p>Version control, live demos with GitHub Pages.</p><div class="bar"><i></i></div></article>
+  </div>
+
+  <div class="toolkit-head reveal">
+    <span class="eyebrow">Toolkit</span>
+    <h3 style="margin-top:16px">Grouped by <span style="color:var(--accent2)">what I build with.</span></h3>
+  </div>
+  <div class="tool-grid">
+    <article class="tool-group reveal"><h3>🎨 Frontend</h3><div class="chiprow"><span class="chip hot">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript</span><span class="chip">Bootstrap</span><span class="chip">Responsive UI</span><span class="chip">Three.js 3D</span><span class="chip">PWA</span></div></article>
+    <article class="tool-group reveal d1"><h3>⚙️ Backend</h3><div class="chiprow"><span class="chip hot">PHP</span><span class="chip">REST APIs</span><span class="chip">Auth &amp; Sessions</span><span class="chip">CSRF Security</span><span class="chip">Admin Panels</span></div></article>
+    <article class="tool-group reveal d2"><h3>🗄️ Database</h3><div class="chiprow"><span class="chip hot">MySQL</span><span class="chip">MongoDB</span><span class="chip">Schema Design</span><span class="chip">Prepared Statements</span></div></article>
+    <article class="tool-group reveal d3"><h3>🚀 Tools &amp; Cloud</h3><div class="chiprow"><span class="chip hot">Git</span><span class="chip">GitHub</span><span class="chip">GitHub Pages</span><span class="chip">VS Code</span><span class="chip">AWS Basics</span><span class="chip">Linux Basics</span></div></article>
   </div>
 </div></section>
 
@@ -523,25 +564,74 @@ h2{will-change:transform}
   </article>
 </div></section>
 
+
+<!-- INTERNSHIPS -->
+<section id="internships"><div class="wrap">
+  <span class="eyebrow reveal">Internships</span>
+  <h2 class="reveal">Real teams.<br><em>Real shipping.</em></h2>
+  <p class="lead reveal">Industry experience building production-style web products — not just tutorials.</p>
+  <div class="exp-grid">
+    <article class="exp-card reveal">
+      <div class="exp-top"><span class="mini-label">Web Development Intern</span><span class="exp-badge">2025</span></div>
+      <h3>Ascox Technosoft</h3>
+      <div class="exp-org">Madurai, Tamil Nadu</div>
+      <p class="exp-meta">Full-stack web development · Client-style delivery</p>
+      <p>Built and shipped web pages and features with HTML, CSS, JavaScript, PHP and MySQL — learning how production websites are planned, built, tested and delivered.</p>
+      <ul class="feat"><li>Responsive web pages</li><li>PHP + MySQL features</li><li>Forms &amp; validation</li><li>Debugging &amp; delivery</li></ul>
+      <div class="chiprow"><span class="chip hot">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">PHP</span><span class="chip">MySQL</span></div>
+    </article>
+    <article class="exp-card reveal d1">
+      <div class="exp-top"><span class="mini-label">Web Development Intern</span><span class="exp-badge">2025 – 26</span></div>
+      <h3>Infotact</h3>
+      <div class="exp-org">Remote · TenantOS Project</div>
+      <p class="exp-meta">Associate L1 Intern, Web Development · Multi-tenant SaaS</p>
+      <p>Building <b style="color:#fff">TenantOS</b> — a multi-tenant B2B SaaS platform where companies register as tenants with isolated data, role-based access, user management and subscription plans.</p>
+      <ul class="feat"><li>Tenant isolation</li><li>Role-based access</li><li>Secure auth &amp; CSRF</li><li>Dashboard &amp; plans</li></ul>
+      <div class="chiprow"><span class="chip hot">PHP</span><span class="chip">MySQL</span><span class="chip">JavaScript</span><span class="chip">GitHub</span></div>
+      <div class="proj-links"><a class="btn btn-ghost" href="https://github.com/Prakash-UH/tenantos" target="_blank" rel="noopener">TenantOS Code ↗</a></div>
+    </article>
+  </div>
+</div></section>
+
+<!-- CERTIFICATES -->
+<section id="certificates"><div class="wrap">
+  <span class="eyebrow reveal">Certificates</span>
+  <h2 class="reveal">Certified &amp;<br><em>always learning.</em></h2>
+  <p class="lead reveal">Verified training across full-stack development, databases, testing, cloud and programming.</p>
+  <div class="cert-grid">
+    <article class="cert-card reveal"><span class="ico">🏆</span><h3>Full Stack Development</h3><p>Ascox Technosoft</p></article>
+    <article class="cert-card reveal d1"><span class="ico">🍃</span><h3>MongoDB</h3><p>ICT Academy</p></article>
+    <article class="cert-card reveal d2"><span class="ico">🧪</span><h3>Test Engineering</h3><p>Infosys</p></article>
+    <article class="cert-card reveal"><span class="ico">☁️</span><h3>AWS Cloud &amp; Linux</h3><p>Greens Technology</p></article>
+    <article class="cert-card reveal d1"><span class="ico">☕</span><h3>Java OCA SE</h3><p>Java programming certification</p></article>
+    <article class="cert-card reveal d2"><span class="ico">💻</span><h3>CPA</h3><p>Programming certification</p></article>
+  </div>
+</div></section>
+
 <!-- JOURNEY -->
 <section id="journey"><div class="wrap">
   <span class="eyebrow reveal">Journey</span>
   <h2 class="reveal">Experience &amp;<br><em>education.</em></h2>
   <div class="timeline">
     <div class="t-item reveal">
-      <time>2025 · Internship</time>
-      <h3>Web Development Intern — Ascox Technosoft, Madurai</h3>
-      <p>Built and shipped real web pages and features with HTML, CSS, JavaScript, PHP and MySQL — learning how production websites are planned, built and delivered for clients.</p>
+      <time>2024 · Leadership</time>
+      <h3>Vice President — College Association</h3>
+      <p>Helped lead student association activities — planning events, coordinating teams and representing students.</p>
     </div>
     <div class="t-item reveal">
-      <time>2026 · Education</time>
-      <h3>B.E. Computer Science &amp; Engineering</h3>
-      <p>Indra Ganesan College of Engineering, Trichy — graduating 2026. Final-year focus on full-stack development, databases and building complete products end to end.</p>
+      <time>2025 · Leadership + Internship</time>
+      <h3>President &amp; Web Dev Intern</h3>
+      <p>President of the College Association, and Web Development Intern at Ascox Technosoft, Madurai — shipping real web pages and full-stack features.</p>
     </div>
     <div class="t-item reveal">
-      <time>Now · Coimbatore</time>
-      <h3>Building products &amp; open to work</h3>
-      <p>Shipping LocalKart and TenantOS, publishing live demos on GitHub, and looking for a Full Stack / Web Developer role — plus freelance website projects for local businesses.</p>
+      <time>2026 · Education + Products</time>
+      <h3>B.E. CSE &amp; Live Projects</h3>
+      <p>B.E. Computer Science, Indra Ganesan College of Engineering, Trichy (CGPA 7.5). Built and shipped LocalKart, Spice Restaurant, TenantOS, Hotel Booking and AI Bus Route — with live demos and code on GitHub.</p>
+    </div>
+    <div class="t-item reveal">
+      <time>2026 – 27 · Postgraduate</time>
+      <h3>M.E. CSE Student</h3>
+      <p>Pursuing M.E. in Computer Science while building products and looking for a Full Stack / Web Developer role in Coimbatore, Chennai or Bangalore.</p>
     </div>
   </div>
 </div></section>
@@ -680,7 +770,7 @@ h2{will-change:transform}
 
   /* skill + featured photo card tilt */
   if(!reduced && window.matchMedia("(pointer:fine)").matches){
-    document.querySelectorAll(".skill, .photo-card").forEach(function(card){
+    document.querySelectorAll(".skill, .photo-card, .exp-card, .cert-card, .tool-group").forEach(function(card){
       card.addEventListener("mousemove", function(e){
         var r = card.getBoundingClientRect();
         var x = (e.clientX - r.left) / r.width - .5;
@@ -715,7 +805,7 @@ h2{will-change:transform}
       }
     });
   }, {rootMargin:"-38% 0px -52% 0px"});
-  ["about","skills","projects","journey","contact"].forEach(function(id){
+  ["about","skills","projects","internships","certificates","journey","contact"].forEach(function(id){
     var el = document.getElementById(id); if(el) nio.observe(el);
   });
 
